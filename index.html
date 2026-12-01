@@ -81,9 +81,9 @@ input[type=checkbox]{width:20px;min-height:20px;margin:0 8px 0 0;accent-color:va
 @keyframes enter{from{opacity:0}to{opacity:1}}
 
 /* Home */
-.hero{display:grid;grid-template-columns:1fr 150px;gap:24px;align-items:center;padding:4px 0 24px}
+.hero{display:grid;grid-template-columns:1fr 200px;gap:24px;align-items:center;padding:4px 0 24px}
 .hero h1{font-size:38px}
-.hero-art{width:100%;max-width:150px;justify-self:end}
+.hero-art{width:100%;max-width:200px;justify-self:end;aspect-ratio:1;object-fit:contain;background:#d5e5de;border-radius:50%}
 .dashboard{display:grid;grid-template-columns:112px 1fr;align-items:center;gap:20px}
 .dashboard button{margin-top:12px}
 .ring{width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--primary) var(--pct,0%),var(--track) 0);display:grid;place-items:center}
@@ -343,9 +343,9 @@ summary .dot{margin:0}
 
 /* Responsive */
 @media(max-width:480px){
-  .hero{grid-template-columns:1fr 110px}
+  .hero{grid-template-columns:1fr 130px}
   .hero h1{font-size:32px}
-  .hero-art{max-width:110px}
+  .hero-art{max-width:130px}
   .block-head{flex-direction:column;align-items:flex-start;gap:4px}
   .block-head small{text-align:left}
 }
@@ -433,14 +433,7 @@ summary .dot{margin:0}
       <h1>¡Activa tu vida!</h1>
       <p class="lead">Muévete hoy, <strong>siéntete mejor.</strong></p>
     </div>
-    <svg class="hero-art" viewBox="0 0 130 180" aria-hidden="true">
-      <circle cx="65" cy="90" r="60" fill="#d5e5de"/>
-      <path d="M15 157 Q65 130 120 155" fill="none" stroke="#9fbfb3" stroke-width="12" stroke-linecap="round"/>
-      <circle cx="67" cy="32" r="16" fill="#d9b49a"/>
-      <path d="M52 50 Q65 44 80 53 L87 102 48 102Z" fill="#b5562b"/>
-      <path d="M55 58 L33 83 17 75 M78 58 L95 81 113 64" fill="none" stroke="#d9b49a" stroke-width="11" stroke-linecap="round"/>
-      <path d="M59 101 L42 129 25 147 M78 101 L90 127 111 143" fill="none" stroke="#1f5b4f" stroke-width="14" stroke-linecap="round"/>
-    </svg>
+    <img class="hero-art" src="img/hello.gif" alt="Persona saludando">
   </div>
 
   <div class="block">
