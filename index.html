@@ -829,7 +829,35 @@ function saveGoal(){data.goal=+$('level').value*5;persist();go('log')}
 $('route').innerHTML=[10,15,20,25,30].map((m,i)=>`<p>Etapa ${i+1} · <b>${m} min/día</b></p><div class="track"><div class="bar" style="width:${m/30*100}%"></div></div>`).join('');
 
 const ex=[['Sentarse y levantarse','Usa silla firme; ponte de pie despacio y vuelve a sentarte.','chair'],['Empujar la pared','Manos en la pared; flexiona y estira brazos sin contener el aire.','wall'],['Levantar botellas','Codos junto al cuerpo; sube y baja botellas ligeras.','bottle'],['Elevar talones','Sujeta una silla firme; sube y baja talones lentamente.','heel']];
-function pose(k){let frames={chair:[['M74 48 L74 78','M74 56 L55 71 43 66','M74 78 L52 78 52 105 M74 78 L65 85 67 105',74,32],['M74 29 L74 68','M74 40 L55 58 43 53','M74 68 L64 89 64 105 M74 68 L83 89 83 105',74,13]],wall:[['M70 35 L57 70','M70 43 L95 43 119 43','M57 70 L42 105 M57 70 L53 105',73,20],['M88 35 L57 70','M88 43 L98 60 119 43','M57 70 L42 105 M57 70 L53 105',91,20]],bottle:[['M74 34 L74 69','M74 43 L83 68 83 91','M74 69 L64 88 64 105 M74 69 L84 88 84 105',74,20],['M74 34 L74 69','M74 43 L83 68 97 45','M74 69 L64 88 64 105 M74 69 L84 88 84 105',74,20]],heel:[['M74 34 L74 69','M74 43 L55 58 38 52','M74 69 L64 89 64 105 M74 69 L84 89 84 105',74,20],['M74 29 L74 64','M74 38 L55 53 38 52','M74 64 L64 85 69 105 M74 64 L84 85 89 105',74,15]]}[k];let a=frames[0],b=frames[1];let path=(n,c,w)=>`<path d="${a[n]}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"><animate attributeName="d" values="${a[n]};${b[n]};${a[n]}" dur="3s" repeatCount="indefinite"/></path>`;let prop=k==='chair'||k==='heel'?'<path d="M28 75 H55 V105 M28 75 V105 M28 42 V75" stroke="#8c7a68" stroke-width="5" fill="none"/>':k==='wall'?'<path d="M120 8 V108" stroke="#9fb3bb" stroke-width="7"/>':'';return `<svg class="pose exerciseStage" viewBox="0 0 150 115" role="img" aria-label="Demostración esquemática del ejercicio"><ellipse cx="76" cy="109" rx="54" ry="4" fill="#b9d3c9"/>${prop}${path(2,'#1d2a27',10)}${path(0,'#1f5b4f',20)}${path(1,'#5f8d82',8)}<circle cx="${a[3]}" cy="${a[4]}" r="11" fill="#c9a58a"><animate attributeName="cx" values="${a[3]};${b[3]};${a[3]}" dur="3s" repeatCount="indefinite"/><animate attributeName="cy" values="${a[4]};${b[4]};${a[4]}" dur="3s" repeatCount="indefinite"/></circle>${k==='bottle'?'<rect x="79" y="85" width="8" height="15" rx="3" fill="#5b8fa0"><animate attributeName="x" values="79;93;79" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="85;39;85" dur="3s" repeatCount="indefinite"/></rect>':''}</svg>`}
+function pose(k){
+const F={
+chair:[{h:[54,37],s:[52,52],p:[50,77],e:[64,55],w:[77,53],k:[73,80],a:[74,102],t:[83,104]},{h:[72,22],s:[70,36],p:[67,62],e:[82,40],w:[96,38],k:[69,83],a:[68,102],t:[77,104]}],
+wall:[{h:[85,29],s:[78,41],p:[66,64],e:[94,45],w:[109,46],k:[59,84],a:[54,102],t:[63,104]},{h:[98,30],s:[90,42],p:[74,64],e:[98,55],w:[109,46],k:[64,84],a:[55,102],t:[64,104]}],
+bottle:[{h:[70,22],s:[68,36],p:[66,62],e:[69,52],w:[71,66],k:[67,83],a:[66,102],t:[75,104],b:[[71,60],[71,72]]},{h:[70,22],s:[68,36],p:[66,62],e:[69,52],w:[82,43],k:[67,83],a:[66,102],t:[75,104],b:[[82,37],[82,49]]}],
+heel:[{h:[70,22],s:[68,36],p:[66,62],e:[82,46],w:[93,48],k:[67,82],a:[66,101],t:[76,103]},{h:[70,15],s:[68,29],p:[66,55],e:[81,39],w:[93,48],k:[68,74],a:[69,94],t:[76,103]}]
+}[k];
+const [a,b]=F,fo=[4,1],lo=[-5,0];
+const sh=(p,d)=>[p[0]+d[0],p[1]+d[1]];
+const T='dur="3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"';
+const L=(...q)=>'M'+q.map(x=>x.join(' ')).join(' L');
+const path=(f,col,w)=>`<path d="${f(a)}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="d" values="${f(a)};${f(b)};${f(a)}" ${T}/></path>`;
+const dot=(f,r,col)=>`<circle r="${r}" fill="${col}" cx="${f(a)[0]}" cy="${f(a)[1]}"><animate attributeName="cx" values="${f(a)[0]};${f(b)[0]};${f(a)[0]}" ${T}/><animate attributeName="cy" values="${f(a)[1]};${f(b)[1]};${f(a)[1]}" ${T}/></circle>`;
+const leg=(d)=>f=>L(f.p,sh(f.k,d),sh(f.a,d)), shoe=d=>f=>L(sh(f.a,d),sh(f.t,d)), arm=d=>f=>L(f.s,sh(f.e,d),sh(f.w,d));
+const bot=(d,col)=>f=>f.b?L(sh(f.b[0],d),sh(f.b[1],d)):'';
+const hasB=!!a.b;
+const prop={
+chair:'<path d="M38 52V105M38 86H64M62 86V105" stroke="#8c7a68" stroke-width="4" fill="none" stroke-linecap="round"/>',
+wall:'<rect x="112" y="6" width="7" height="102" rx="2" fill="#9fb3bb"/>',
+bottle:'',
+heel:'<path d="M96 46V105M96 86H121M119 86V105" stroke="#8c7a68" stroke-width="4" fill="none" stroke-linecap="round"/>'}[k];
+return `<svg class="pose exerciseStage" viewBox="0 0 150 115" role="img" aria-label="Demostración esquemática del ejercicio"><ellipse cx="76" cy="107" rx="58" ry="4" fill="#b9d3c9"/>${prop}`
++path(leg(lo),'#4a5a62',8)+path(shoe(lo),'#8a6f58',5)
++path(arm(fo),'#8bb3a6',6)+(hasB?path(bot(fo),'#8cc0d3',6):'')+dot(f=>sh(f.w,fo),3,'#b98e72')
++path(f=>L(f.p,f.s),'#1f5b4f',15)+path(f=>L(f.s,f.h),'#c9a58a',5)
++path(leg([0,0]),'#2b3a44',8)+path(shoe([0,0]),'#6b4f3a',5)
++dot(f=>sh(f.h,[-2.5,-2]),9.5,'#3b2a22')+dot(f=>f.h,9,'#c9a58a')+dot(f=>sh(f.h,[4,-1]),1.3,'#2b2b2b')
++path(arm([0,0]),'#3d7d6d',6)+(hasB?path(bot([0,0],''),'#4c93ad',6):'')+dot(f=>f.w,3.2,'#c9a58a')
++'</svg>'}
 $('exercises').innerHTML=ex.map(([n,t,k],i)=>`<div class="ex" id="ex${i}"><h3>${n}</h3>${pose(k)}<p>${t}</p><div class="row"><button class="alt" onclick="toggleDemo(${i},this)">Ver movimiento</button><button onclick="rep(${i})">+1 movimiento</button></div><p class="count"><b id="rep${i}">0</b> movimientos registrados <button class="alt link" onclick="resetRep(${i})">Reiniciar</button></p></div>`).join('');
 let reps=[0,0,0,0];function rep(i){$('rep'+i).textContent=++reps[i]}function resetRep(i){reps[i]=0;$('rep'+i).textContent=0}
 function toggleDemo(i,b){let p=$('ex'+i).classList.toggle('playing');b.textContent=p?'Pausar dibujo':'Ver movimiento';let svg=$('ex'+i).querySelector('svg');if(p)svg.unpauseAnimations?.();else svg.pauseAnimations?.()}
