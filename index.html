@@ -584,15 +584,30 @@ summary .dot{margin:0}
 <section id="body" hidden>
   <h1>Tu cuerpo en movimiento</h1>
   <div class="block">
-    <svg class="figure" viewBox="0 0 240 250" aria-label="Modelo humano esquemático" role="img">
-      <circle cx="120" cy="29" r="20" fill="#d9b49a"/>
-      <path d="M98 52 Q120 45 142 52 L158 118 144 155 143 229 126 229 120 163 114 229 97 229 96 155 82 118Z" fill="#c9dcd4"/>
-      <path d="M95 65 L65 133 M145 65 L175 133" stroke="#c9dcd4" stroke-width="20" stroke-linecap="round"/>
-      <path id="heart" d="M120 79 C102 61 91 87 120 104 C149 87 138 61 120 79" fill="#a8433b"/>
-      <ellipse id="waist" cx="120" cy="132" rx="28" ry="17" fill="#d9a277"/>
-      <g id="muscle" stroke="#1f5b4f" stroke-width="9" stroke-linecap="round"><path d="M105 166 L105 212 M135 166 L135 212"/></g>
-      <g id="sugar" fill="#d9b35a"><circle cx="109" cy="112" r="5"/><circle cx="128" cy="115" r="5"/></g>
-      <path id="lipids" d="M120 146 L120 160 M120 160 L105 182 M120 160 L135 182" stroke="#8a5a2b" stroke-width="5" fill="none"/>
+    <svg class="figure" viewBox="0 0 240 290" aria-label="Modelo humano esquemático" role="img">
+      <ellipse cx="120" cy="278" rx="62" ry="5" fill="#b9d3c9"/>
+      <g stroke-linecap="round" fill="none" stroke="#e3bb9d">
+        <path d="M91 70 L80 112" stroke-width="15"/><path d="M80 112 L73 152" stroke-width="12"/>
+        <path d="M149 70 L160 112" stroke-width="15"/><path d="M160 112 L167 152" stroke-width="12"/>
+        <path d="M108 170 L106 214" stroke-width="24"/><path d="M106 214 L105 262" stroke-width="18"/>
+        <path d="M132 170 L134 214" stroke-width="24"/><path d="M134 214 L135 262" stroke-width="18"/>
+      </g>
+      <g fill="#e3bb9d"><ellipse cx="72" cy="160" rx="6" ry="8"/><ellipse cx="168" cy="160" rx="6" ry="8"/></g>
+      <path d="M88 66 Q104 58 120 60 Q136 58 152 66 Q150 90 145 106 Q141 120 144 134 Q148 148 150 158 L90 158 Q92 148 96 134 Q99 120 95 106 Q90 90 88 66Z" fill="#edcdb3"/>
+      <path d="M113 44 L113 62 Q120 67 127 62 L127 44Z" fill="#e3bb9d"/>
+      <ellipse cx="105" cy="32" rx="3" ry="5" fill="#e3bb9d"/><ellipse cx="135" cy="32" rx="3" ry="5" fill="#e3bb9d"/>
+      <ellipse cx="120" cy="30" rx="15" ry="18" fill="#edcdb3"/>
+      <path d="M104 28 Q101 8 120 10 Q139 8 136 28 Q132 18 120 18 Q108 18 104 28Z" fill="#3b2a22"/>
+      <g fill="#2b2b2b"><circle cx="113" cy="31" r="1.6"/><circle cx="127" cy="31" r="1.6"/></g>
+      <path d="M115 40 Q120 44 125 40" stroke="#b07a62" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <circle cx="120" cy="150" r="1.4" fill="#c9a084"/>
+      <path d="M93 154 L147 154 L151 184 L124 184 L120 170 L116 184 L89 184Z" fill="#2b3a44"/>
+      <g fill="#6b4f3a"><ellipse cx="100" cy="272" rx="12" ry="5"/><ellipse cx="140" cy="272" rx="12" ry="5"/></g>
+      <path id="heart" d="M120 79 C102 61 91 87 120 104 C149 87 138 61 120 79" fill="#a8433b" transform="translate(128 92) scale(.5) translate(-120 -85)"/>
+      <path id="sugar" d="M102 108 Q118 100 138 106 Q141 113 128 114 Q112 118 102 114Z" fill="#d9b35a"/>
+      <g id="waist"><path d="M96 122 Q120 131 144 122 L144 131 Q120 140 96 131Z" fill="#e0894a"/><path d="M106 126V134M114 128V135M122 128V135M130 128V134M138 125V132" stroke="#fff" stroke-width="1.2"/></g>
+      <g id="muscle" fill="#1f5b4f"><ellipse cx="107" cy="200" rx="8" ry="19"/><ellipse cx="133" cy="200" rx="8" ry="19"/><ellipse cx="84" cy="90" rx="6" ry="13" transform="rotate(14 84 90)"/><ellipse cx="156" cy="90" rx="6" ry="13" transform="rotate(-14 156 90)"/></g>
+      <g id="lipids" fill="#c98a2b"><circle cx="111" cy="142" r="5"/><circle cx="123" cy="146" r="4"/><circle cx="130" cy="141" r="5"/></g>
     </svg>
     <div class="seg" id="organButtons"></div>
     <p class="organ-text" id="organText" aria-live="polite"></p>
