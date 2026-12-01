@@ -156,11 +156,9 @@ input[type=checkbox]{width:20px;min-height:20px;margin:0 8px 0 0;accent-color:va
 .ex{padding:24px 0;border-bottom:1px solid var(--line)}
 .ex:first-child{border-top:1px solid var(--line)}
 .ex h3{font-size:19px}
-.pose{width:100%;max-width:320px;max-height:210px;display:block;margin:14px auto 12px;background:var(--primary-soft);border-radius:10px}
+.pose{width:auto;max-width:100%;height:auto;max-height:260px;display:block;margin:14px auto 12px;background:#fff;border-radius:10px}
 .count{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .count button{margin-left:auto}
-.exerciseStage .motion{animation-play-state:running}
-.playing .exerciseStage .motion{animation-play-state:running}
 .timer{font-variant-numeric:tabular-nums}
 
 /* Body */
@@ -715,7 +713,8 @@ summary .dot{margin:0}
   <h1>Fuentes y ayuda</h1>
   <p>ACTIVA+ · Material educativo complementario al tríptico ACTIVA TU VIDA.</p>
   <div class="block source" id="refs"></div>
-  <p class="muted">Ilustraciones SVG esquemáticas propias, creadas para este material. No sustituye la valoración médica.</p>
+  <p class="muted">Animaciones de ejercicios: CDC, <i>Strength Training for Older Adults</i> (dominio público, vía Wikimedia Commons).</p>
+  <p class="muted">Otras ilustraciones SVG esquemáticas propias, creadas para este material. No sustituye la valoración médica.</p>
 </section>
 <section id="food" hidden>
   <h1 id="foodTitle">Semáforo alimentario</h1>
@@ -829,38 +828,9 @@ function saveGoal(){data.goal=+$('level').value*5;persist();go('log')}
 $('route').innerHTML=[10,15,20,25,30].map((m,i)=>`<p>Etapa ${i+1} · <b>${m} min/día</b></p><div class="track"><div class="bar" style="width:${m/30*100}%"></div></div>`).join('');
 
 const ex=[['Sentarse y levantarse','Usa silla firme; ponte de pie despacio y vuelve a sentarte.','chair'],['Empujar la pared','Manos en la pared; flexiona y estira brazos sin contener el aire.','wall'],['Levantar botellas','Codos junto al cuerpo; sube y baja botellas ligeras.','bottle'],['Elevar talones','Sujeta una silla firme; sube y baja talones lentamente.','heel']];
-function pose(k){
-const F={
-chair:[{h:[54,37],s:[52,52],p:[50,77],e:[64,55],w:[77,53],k:[73,80],a:[74,102],t:[83,104]},{h:[72,22],s:[70,36],p:[67,62],e:[82,40],w:[96,38],k:[69,83],a:[68,102],t:[77,104]}],
-wall:[{h:[85,29],s:[78,41],p:[66,64],e:[94,45],w:[109,46],k:[59,84],a:[54,102],t:[63,104]},{h:[98,30],s:[90,42],p:[74,64],e:[98,55],w:[109,46],k:[64,84],a:[55,102],t:[64,104]}],
-bottle:[{h:[70,22],s:[68,36],p:[66,62],e:[69,52],w:[71,66],k:[67,83],a:[66,102],t:[75,104],b:[[71,60],[71,72]]},{h:[70,22],s:[68,36],p:[66,62],e:[69,52],w:[82,43],k:[67,83],a:[66,102],t:[75,104],b:[[82,37],[82,49]]}],
-heel:[{h:[70,22],s:[68,36],p:[66,62],e:[82,46],w:[93,48],k:[67,82],a:[66,101],t:[76,103]},{h:[70,15],s:[68,29],p:[66,55],e:[81,39],w:[93,48],k:[68,74],a:[69,94],t:[76,103]}]
-}[k];
-const [a,b]=F,fo=[4,1],lo=[-5,0];
-const sh=(p,d)=>[p[0]+d[0],p[1]+d[1]];
-const T='dur="3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"';
-const L=(...q)=>'M'+q.map(x=>x.join(' ')).join(' L');
-const path=(f,col,w)=>`<path d="${f(a)}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="d" values="${f(a)};${f(b)};${f(a)}" ${T}/></path>`;
-const dot=(f,r,col)=>`<circle r="${r}" fill="${col}" cx="${f(a)[0]}" cy="${f(a)[1]}"><animate attributeName="cx" values="${f(a)[0]};${f(b)[0]};${f(a)[0]}" ${T}/><animate attributeName="cy" values="${f(a)[1]};${f(b)[1]};${f(a)[1]}" ${T}/></circle>`;
-const leg=(d)=>f=>L(f.p,sh(f.k,d),sh(f.a,d)), shoe=d=>f=>L(sh(f.a,d),sh(f.t,d)), arm=d=>f=>L(f.s,sh(f.e,d),sh(f.w,d));
-const bot=(d,col)=>f=>f.b?L(sh(f.b[0],d),sh(f.b[1],d)):'';
-const hasB=!!a.b;
-const prop={
-chair:'<path d="M38 52V105M38 86H64M62 86V105" stroke="#8c7a68" stroke-width="4" fill="none" stroke-linecap="round"/>',
-wall:'<rect x="112" y="6" width="7" height="102" rx="2" fill="#9fb3bb"/>',
-bottle:'',
-heel:'<path d="M96 46V105M96 86H121M119 86V105" stroke="#8c7a68" stroke-width="4" fill="none" stroke-linecap="round"/>'}[k];
-return `<svg class="pose exerciseStage" viewBox="0 0 150 115" role="img" aria-label="Demostración esquemática del ejercicio"><ellipse cx="76" cy="107" rx="58" ry="4" fill="#b9d3c9"/>${prop}`
-+path(leg(lo),'#4a5a62',8)+path(shoe(lo),'#8a6f58',5)
-+path(arm(fo),'#8bb3a6',6)+(hasB?path(bot(fo),'#8cc0d3',6):'')+dot(f=>sh(f.w,fo),3,'#b98e72')
-+path(f=>L(f.p,f.s),'#1f5b4f',15)+path(f=>L(f.s,f.h),'#c9a58a',5)
-+path(leg([0,0]),'#2b3a44',8)+path(shoe([0,0]),'#6b4f3a',5)
-+dot(f=>sh(f.h,[-2.5,-2]),9.5,'#3b2a22')+dot(f=>f.h,9,'#c9a58a')+dot(f=>sh(f.h,[4,-1]),1.3,'#2b2b2b')
-+path(arm([0,0]),'#3d7d6d',6)+(hasB?path(bot([0,0],''),'#4c93ad',6):'')+dot(f=>f.w,3.2,'#c9a58a')
-+'</svg>'}
-$('exercises').innerHTML=ex.map(([n,t,k],i)=>`<div class="ex" id="ex${i}"><h3>${n}</h3>${pose(k)}<p>${t}</p><div class="row"><button class="alt" onclick="toggleDemo(${i},this)">Ver movimiento</button><button onclick="rep(${i})">+1 movimiento</button></div><p class="count"><b id="rep${i}">0</b> movimientos registrados <button class="alt link" onclick="resetRep(${i})">Reiniciar</button></p></div>`).join('');
+
+$('exercises').innerHTML=ex.map(([n,t,k],i)=>`<div class="ex" id="ex${i}"><h3>${n}</h3><img class="pose" src="img/${k}.gif" alt="Demostración: ${n}" loading="lazy"><p>${t}</p><div class="row"><button onclick="rep(${i})">+1 movimiento</button></div><p class="count"><b id="rep${i}">0</b> movimientos registrados <button class="alt link" onclick="resetRep(${i})">Reiniciar</button></p></div>`).join('');
 let reps=[0,0,0,0];function rep(i){$('rep'+i).textContent=++reps[i]}function resetRep(i){reps[i]=0;$('rep'+i).textContent=0}
-function toggleDemo(i,b){let p=$('ex'+i).classList.toggle('playing');b.textContent=p?'Pausar dibujo':'Ver movimiento';let svg=$('ex'+i).querySelector('svg');if(p)svg.unpauseAnimations?.();else svg.pauseAnimations?.()}
 
 let sec=60,interval=null;function timerDraw(){$('clock').textContent=`${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`}function timerStart(){if(interval||sec===0)return;interval=setInterval(()=>{sec--;timerDraw();if(sec<=0){timerPause();tone(true);notify('Descanso terminado. Continúa solo si te sientes bien.')}},1000)}function timerPause(){clearInterval(interval);interval=null}function timerReset(){timerPause();sec=60;timerDraw()}
 
@@ -996,7 +966,6 @@ renderFoods();
 
 // Pause on leaving the page to avoid counting activity the user did not do.
 document.addEventListener('visibilitychange',()=>{if(document.hidden)sessionPause()});
-document.querySelectorAll('.exerciseStage').forEach(x=>x.pauseAnimations?.());
 document.addEventListener('click',e=>{let b=e.target.closest('button');if(b&&b.id!=='soundBtn')tone()});
 setTimeout(()=>{$('splash').classList.add('hide');setTimeout(()=>$('splash').remove(),400)},matchMedia('(prefers-reduced-motion: reduce)').matches?50:1100);
 dailyRender();sessionDraw();document.querySelector('nav button').classList.add('active');
